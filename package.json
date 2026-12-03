@@ -1,4 +1,5 @@
 {
+  "homepage": "https://Mikhail-lang.github.io/stereometry-app/",
   "name": "stereometry-app",
   "private": true,
   "version": "0.0.0",
@@ -7,7 +8,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -24,10 +27,12 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.7.1",
+    "gh-pages": "^6.3.0",
     "oxlint": "^1.94.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^3.4.19",
     "typescript": "~7.0.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0"
   }
 }

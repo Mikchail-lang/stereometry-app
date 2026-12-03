@@ -1,35 +1,75 @@
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Edges, ContactShadows } from '@react-three/drei';
+import { OrbitControls, Edges, ContactShadows, Line } from '@react-three/drei';
 
-export default function GeometryViewer({ topicId }: { topicId?: string }) {
+export default function GeometryViewer({ shapeId, highlight }: { shapeId?: string; highlight?: string | null }) {
   
   const renderGeometry = () => {
-    switch (topicId) {
-      case 'revolution':
+    switch (shapeId) {
+      case 'cylinder':
         return (
-          <mesh>
-            <cylinderGeometry args={[1.5, 1.5, 3, 32]} />
-            <meshStandardMaterial color="#60a5fa" transparent opacity={0.6} />
-            <Edges scale={1} threshold={15} color="#1e3a8a" />
-          </mesh>
+          <group>
+            <mesh>
+              <cylinderGeometry args={[1.5, 1.5, 3, 32]} />
+              <meshStandardMaterial color="#60a5fa" transparent opacity={0.6} />
+              <Edges scale={1} threshold={15} color="#1e3a8a" />
+            </mesh>
+            {/* Линия высоты (h) */}
+            <Line points={[[0, -1.5, 0], [0, 1.5, 0]]} color="red" lineWidth={3} visible={highlight === 'height'} />
+            {/* Линия радиуса (r) */}
+            <Line points={[[0, -1.5, 0], [1.5, -1.5, 0]]} color="orange" lineWidth={3} visible={highlight === 'radius'} />
+          </group>
         );
-      case 'polyhedra':
+      case 'sphere':
         return (
-          <mesh>
-            <boxGeometry args={[2.5, 2.5, 2.5]} />
-            <meshStandardMaterial color="#34d399" transparent opacity={0.6} />
-            <Edges scale={1} threshold={15} color="#064e3b" />
-          </mesh>
+          <group>
+            <mesh>
+              <sphereGeometry args={[1.6, 32, 32]} />
+              <meshStandardMaterial color="#f472b6" transparent opacity={0.6} />
+              <Edges scale={1} threshold={15} color="#831843" />
+            </mesh>
+            {/* Линия радиуса (r) */}
+            <Line points={[[0, 0, 0], [1.6, 0, 0]]} color="orange" lineWidth={3} visible={highlight === 'radius'} />
+          </group>
         );
-      case 'liquid':
+      case 'cube':
         return (
-          <mesh>
-            <coneGeometry args={[1.5, 3, 32]} />
-            <meshStandardMaterial color="#a78bfa" transparent opacity={0.6} />
-            <Edges scale={1} threshold={15} color="#4c1d95" />
-          </mesh>
+          <group>
+            <mesh>
+              <boxGeometry args={[2.5, 2.5, 2.5]} />
+              <meshStandardMaterial color="#34d399" transparent opacity={0.6} />
+              <Edges scale={1} threshold={15} color="#064e3b" />
+            </mesh>
+            {/* Диагональ куба */}
+            <Line points={[[-1.25, -1.25, -1.25], [1.25, 1.25, 1.25]]} color="red" lineWidth={3} visible={highlight === 'diagonal'} />
+          </group>
         );
-      case 'ratios':
+      case 'pyramid':
+        return (
+          <group>
+            <mesh rotation={[0, Math.PI / 4, 0]}>
+              <coneGeometry args={[2, 2.8, 4]} />
+              <meshStandardMaterial color="#fbbf24" transparent opacity={0.6} />
+              <Edges scale={1} threshold={15} color="#78350f" />
+            </mesh>
+            {/* Высота пирамиды */}
+            <Line points={[[0, -1.4, 0], [0, 1.4, 0]]} color="red" lineWidth={3} visible={highlight === 'height'} />
+          </group>
+        );
+      case 'cone':
+        return (
+          <group>
+            <mesh>
+              <coneGeometry args={[1.5, 3, 32]} />
+              <meshStandardMaterial color="#a78bfa" transparent opacity={0.6} />
+              <Edges scale={1} threshold={15} color="#4c1d95" />
+            </mesh>
+            {/* Высота конуса */}
+            <Line points={[[0, -1.5, 0], [0, 1.5, 0]]} color="red" lineWidth={3} visible={highlight === 'height'} />
+            {/* Радиус конуса */}
+            <Line points={[[0, -1.5, 0], [1.5, -1.5, 0]]} color="orange" lineWidth={3} visible={highlight === 'radius'} />
+          </group>
+        );
+      case 'ratio-group':
         return (
           <group>
             <mesh position={[-2.5, 0, 0]}>
@@ -37,13 +77,11 @@ export default function GeometryViewer({ topicId }: { topicId?: string }) {
               <meshStandardMaterial color="#34d399" transparent opacity={0.6} />
               <Edges scale={1} threshold={15} color="#064e3b" />
             </mesh>
-
             <mesh position={[0, 0, 0]}>
               <cylinderGeometry args={[0.9, 0.9, 2, 32]} />
               <meshStandardMaterial color="#60a5fa" transparent opacity={0.6} />
               <Edges scale={1} threshold={15} color="#1e3a8a" />
             </mesh>
-            
             <mesh position={[2.5, -0.33, 0]}>
               <coneGeometry args={[0.9, 2, 32]} />
               <meshStandardMaterial color="#a78bfa" transparent opacity={0.6} />
@@ -52,13 +90,7 @@ export default function GeometryViewer({ topicId }: { topicId?: string }) {
           </group>
         );
       default:
-        return (
-          <mesh>
-            <cylinderGeometry args={[1.5, 1.5, 3, 32]} />
-            <meshStandardMaterial color="#60a5fa" transparent opacity={0.6} />
-            <Edges scale={1} threshold={15} color="#1e3a8a" />
-          </mesh>
-        );
+        return null;
     }
   };
 
@@ -67,9 +99,7 @@ export default function GeometryViewer({ topicId }: { topicId?: string }) {
       <Canvas camera={{ position: [7, 7, 7], fov: 45 }}>
         <ambientLight intensity={0.5} />
         <directionalLight position={[10, 10, 10]} intensity={1} />
-        
         {renderGeometry()}
-
         <ContactShadows position={[0, -1.5, 0]} opacity={0.4} scale={10} blur={2} far={4} />
         <OrbitControls enablePan={false} minDistance={3} maxDistance={15} />
       </Canvas>

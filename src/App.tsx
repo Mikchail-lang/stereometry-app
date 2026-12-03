@@ -1,7 +1,10 @@
-import FormulaReference from './components/FormulaReference';
+import { useState, useEffect } from 'react'; 
+import { registerVisit } from './utils/storage';
+import type { Stats } from './utils/storage';
 import { BrowserRouter, Routes, Route, useNavigate, useParams, Link } from 'react-router-dom';
-import GeometryViewer from './components/GeometryViewer';
-import TaskTrainer from './components/TaskTrainer'; // <-- Убедитесь, что эта строка есть!
+import TaskTrainer from './components/TaskTrainer';
+import ExamMode from './components/ExamMode';
+import FormulaReference from './components/FormulaReference';
 
 const topics = [
   { id: 'polyhedra', title: 'Многогранники', desc: 'Куб, призма, пирамида', icon: '📦' },
@@ -12,13 +15,47 @@ const topics = [
 
 function MainMenu() {
   const navigate = useNavigate();
+  const [stats, setStats] = useState<Stats>({ totalSolved: 0, streak: 0, lastDate: '', bestExam: 0 });
+
+  useEffect(() => {
+    // При заходе на главную страницу проверяем "ударный режим"
+    const updatedStats = registerVisit();
+    setStats(updatedStats);
+  }, []);
 
   return (
     <div className="min-h-screen p-8 flex flex-col items-center">
       <div className="max-w-4xl w-full">
         <h1 className="text-3xl font-bold text-gray-800 mb-2 text-center">Задание №3 (Стереометрия)</h1>
-        <p className="text-gray-500 text-center mb-10">Выберите тему для тренировки</p>
+        <p className="text-gray-500 text-center mb-6">Выберите тему для тренировки</p>
         
+        {/* Дашборд со статистикой */}
+        <div className="flex flex-wrap justify-center gap-4 mb-10">
+          <div className="bg-white px-6 py-3 rounded-2xl shadow-sm border border-orange-100 flex items-center gap-3">
+            <span className="text-3xl">🔥</span>
+            <div>
+              <div className="text-xs text-gray-500 font-medium uppercase">Ударный режим</div>
+              <div className="text-lg font-bold text-gray-800">{stats.streak} {stats.streak === 1 ? 'день' : (stats.streak > 1 && stats.streak < 5 ? 'дня' : 'дней')} подряд</div>
+            </div>
+          </div>
+          
+          <div className="bg-white px-6 py-3 rounded-2xl shadow-sm border border-blue-100 flex items-center gap-3">
+            <span className="text-3xl">🎯</span>
+            <div>
+              <div className="text-xs text-gray-500 font-medium uppercase">Всего решено</div>
+              <div className="text-lg font-bold text-gray-800">{stats.totalSolved} задач</div>
+            </div>
+          </div>
+
+          <div className="bg-white px-6 py-3 rounded-2xl shadow-sm border border-purple-100 flex items-center gap-3">
+            <span className="text-3xl">🏆</span>
+            <div>
+              <div className="text-xs text-gray-500 font-medium uppercase">Лучший экзамен</div>
+              <div className="text-lg font-bold text-gray-800">{stats.bestExam} / 10</div>
+            </div>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {topics.map((topic) => (
             <div 
@@ -33,6 +70,15 @@ function MainMenu() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <button 
+            onClick={() => navigate('/exam')}
+            className="bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-bold py-4 px-10 rounded-2xl shadow-lg transition transform hover:scale-105"
+          >
+            🎓 Пройти режим Экзамена (10 задач)
+          </button>
         </div>
       </div>
     </div>
@@ -54,13 +100,7 @@ function Trainer() {
             Тренажер: {topic?.title || 'Неизвестная тема'}
           </h1>
           
-          {/* 3D-сцена */}
-          <GeometryViewer topicId={topicId} />
-          
-          {/* Блок с задачей */}
           <TaskTrainer topicId={topicId} />
-          
-          {/* Добавляем справочник в самый низ */}
           <FormulaReference />
           
         </div>
@@ -68,12 +108,14 @@ function Trainer() {
     </div>
   );
 }
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/stereometry-app/">
       <Routes>
         <Route path="/" element={<MainMenu />} />
         <Route path="/trainer/:topicId" element={<Trainer />} />
+        <Route path="/exam" element={<ExamMode />} />
       </Routes>
     </BrowserRouter>
   );
