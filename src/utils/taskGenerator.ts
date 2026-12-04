@@ -2,14 +2,15 @@ export type Task = {
   text: string;
   answer: number;
   hints: string[];
-  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group';
+  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section';
 };
 
 export const generateTask = (topicId?: string): Task => {
   // 1. МНОГОГРАННИКИ (Куб или Пирамида)
    // 1. МНОГОГРАННИКИ (Куб и Параллелепипед)
+   // 1. МНОГОГРАННИКИ (Куб и Параллелепипед)
   if (topicId === 'polyhedra') {
-    const type = Math.floor(Math.random() * 7); // Увеличили количество типов до 7
+    const type = Math.floor(Math.random() * 9); // Всего 9 типов задач
     
     if (type === 0) {
       // Куб (объем)
@@ -20,85 +21,49 @@ export const generateTask = (topicId?: string): Task => {
       const a = Math.floor(Math.random() * 5) + 2;
       return { text: `Ребро куба равно ${a}. Найдите площадь его полной поверхности (S).`, answer: 6 * a * a, shapeId: 'cube', hints: ["Формула: S = 6 × a²", `S = 6 × ${a}² = 6 × ${a*a}`, `S = ${6 * a * a}`] };
     } else if (type === 2) {
-      // Куб (Диагональ по объему - как задача 3.6)
+      // Куб (Диагональ по объему)
       const a = Math.floor(Math.random() * 4) + 2;
       const v = a * a * a;
       const d = a * Math.sqrt(3);
-      return { 
-        text: `Объем куба равен ${v}. Найдите его диагональ.`, 
-        answer: Number(d.toFixed(2)), 
-        shapeId: 'cube', 
-        hints: [
-          "Объем куба: V = a³. Отсюда ребро a = ∛V.", 
-          `Ребро: a = ∛${v} = ${a}. Формула диагонали: d = a√3.`,
-          `d = ${a}√3 ≈ ${Number(d.toFixed(2))}`
-        ] 
-      };
+      return { text: `Объем куба равен ${v}. Найдите его диагональ.`, answer: Number(d.toFixed(2)), shapeId: 'cube', hints: ["Объем куба: V = a³. Отсюда ребро a = ∛V.", `Ребро: a = ∛${v} = ${a}. Формула диагонали: d = a√3.`, `d = ${a}√3 ≈ ${Number(d.toFixed(2))}`] };
     } else if (type === 3) {
-      // Куб (Объем по площади - как 3.10)
+      // Куб (Объем по площади)
       const a = Math.floor(Math.random() * 3) + 2;
       const s = 6 * a * a;
-      return { 
-        text: `Площадь поверхности куба равна ${s}. Найдите его объем.`, 
-        answer: a * a * a, 
-        shapeId: 'cube', 
-        hints: [
-          "Площадь поверхности: S = 6a². Отсюда a² = S/6.", 
-          `a² = ${s} / 6 = ${a*a}. Значит, ребро a = ${a}.`,
-          `Объем: V = a³ = ${a}³ = ${a*a*a}`
-        ] 
-      };
+      return { text: `Площадь поверхности куба равна ${s}. Найдите его объем.`, answer: a * a * a, shapeId: 'cube', hints: ["Площадь поверхности: S = 6a². Отсюда a² = S/6.", `a² = ${s} / 6 = ${a*a}. Значит, ребро a = ${a}.`, `Объем: V = a³ = ${a}³ = ${a*a*a}`] };
     } else if (type === 4) {
-      // Параллелепипед (Диагональ по трем ребрам - как 3.34)
+      // Параллелепипед (Диагональ по трем ребрам)
       const a = Math.floor(Math.random() * 5) + 2;
       const b = Math.floor(Math.random() * 5) + 2;
       const c = Math.floor(Math.random() * 5) + 2;
       const d2 = a*a + b*b + c*c;
-   
-      return { 
-        text: `В прямоугольном параллелепипеде ребра, выходящие из одной вершины, равны ${a}, ${b} и ${c}. Найдите квадрат диагонали параллелепипеда.`, 
-        answer: d2, 
-        shapeId: 'parallelepiped', 
-        hints: [
-          "Формула квадрата диагонали: d² = a² + b² + c²", 
-          `d² = ${a}² + ${b}² + ${c}²`,
-          `d² = ${a*a} + ${b*b} + ${c*c} = ${d2}`
-        ] 
-      };
+      return { text: `В прямоугольном параллелепипеде ребра, выходящие из одной вершины, равны ${a}, ${b} и ${c}. Найдите квадрат диагонали параллелепипеда.`, answer: d2, shapeId: 'parallelepiped', hints: ["Формула квадрата диагонали: d² = a² + b² + c²", `d² = ${a}² + ${b}² + ${c}²`, `d² = ${a*a} + ${b*b} + ${c*c} = ${d2}`] };
     } else if (type === 5) {
-      // Параллелепипед (Объем по двум ребрам и площади поверхности - как 3.13)
-      // Для простоты сгенерируем a, b, c и найдем S, чтобы ответ был целым.
+      // Параллелепипед (Объем по двум ребрам и площади)
       const a = Math.floor(Math.random() * 3) + 2;
       const b = Math.floor(Math.random() * 3) + 2;
       const c = Math.floor(Math.random() * 5) + 2;
       const s = 2 * (a*b + a*c + b*c);
-      return { 
-        text: `Два ребра прямоугольного параллелепипеда, выходящие из одной вершины, равны ${a} и ${b}. Площадь поверхности этого параллелепипеда равна ${s}. Найдите третье ребро.`, 
-        answer: c, 
-        shapeId: 'parallelepiped', 
-        hints: [
-          "Формула площади поверхности: S = 2(ab + ac + bc)", 
-          `Подставь известные: ${s} = 2(${a*b} + ${a}·c + ${b}·c)`,
-          `Упрости и найди c: c = ${c}`
-        ] 
-      };
-    } else {
-      // Параллелепипед (Просто объем по трем ребрам - как 3.24)
+      return { text: `Два ребра прямоугольного параллелепипеда, выходящие из одной вершины, равны ${a} и ${b}. Площадь поверхности этого параллелепипеда равна ${s}. Найдите третье ребро.`, answer: c, shapeId: 'parallelepiped', hints: ["Формула площади поверхности: S = 2(ab + ac + bc)", `Подставь известные: ${s} = 2(${a*b} + ${a}·c + ${b}·c)`, `Упрости и найди c: c = ${c}`] };
+    } else if (type === 6) {
+      // Параллелепипед (Просто объем по трем ребрам)
       const a = Math.floor(Math.random() * 5) + 2;
       const b = Math.floor(Math.random() * 5) + 2;
       const c = Math.floor(Math.random() * 5) + 2;
-      return { 
-        text: `Ребра прямоугольного параллелепипеда, выходящие из одной вершины, равны ${a}, ${b}, ${c}. Найдите его объем (V).`, 
-        answer: a * b * c, 
-        shapeId: 'parallelepiped', 
-        hints: [
-          "Формула объема параллелепипеда: V = a × b × c", 
-          `V = ${a} × ${b} × ${c}`,
-          `V = ${a*b*c}`
-        ] 
-      };
+      return { text: `Ребра прямоугольного параллелепипеда, выходящие из одной вершины, равны ${a}, ${b}, ${c}. Найдите его объем (V).`, answer: a * b * c, shapeId: 'parallelepiped', hints: ["Формула объема параллелепипеда: V = a × b × c", `V = ${a} × ${b} × ${c}`, `V = ${a*b*c}`] };
+    } else if (type === 7) {
+      // Вписанная сфера в куб
+      const d = Math.floor(Math.random() * 3) + 2;
+      const v = d * d * d;
+      return { text: `В куб вписана сфера с диаметром ${d}. Найдите объем куба.`, answer: v, shapeId: 'cube-with-sphere', hints: ["Если сфера вписана в куб, то её диаметр равен ребру куба.", `Значит, ребро куба a = ${d}. Формула объема: V = a³.`, `V = ${d}³ = ${v}`] };
+    } else {
+      // Диагональное сечение куба
+      const a = Math.floor(Math.random() * 3) + 2;
+      const s = a * a * Math.sqrt(2);
+      return { text: `Ребро куба равно ${a}. Найдите площадь диагонального сечения куба.`, answer: Number(s.toFixed(2)), shapeId: 'cube-section', hints: ["Диагональное сечение куба — это прямоугольник со сторонами a и a√2.", `Площадь: S = a × a√2 = ${a} × ${a}√2 = ${a*a}√2.`, `S ≈ ${Number(s.toFixed(2))}`] };
     }
   }
+  
   // 2. ТЕЛА ВРАЩЕНИЯ (Ловушки на диаметр!)
   if (topicId === 'revolution') {
     const type = Math.floor(Math.random() * 5); // Увеличили разброс до 5 типов задач

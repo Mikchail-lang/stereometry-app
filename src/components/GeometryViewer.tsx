@@ -124,6 +124,72 @@ export default function GeometryViewer({ shapeId, highlight }: { shapeId?: strin
             </mesh>
           </group>
         );
+                         case 'cube-with-sphere':
+        return (
+          <group>
+            {/* Куб (грани почти прозрачные) */}
+            <mesh>
+              <boxGeometry args={[2.5, 2.5, 2.5]} />
+              <meshStandardMaterial color="#34d399" transparent opacity={0.15} />
+              <Edges scale={1} threshold={15} color="#064e3b" />
+            </mesh>
+            
+            {/* Вписанная сфера (яркая, непрозрачная, чуть меньше куба) */}
+            <mesh>
+              {/* Уменьшили радиус до 1.2 (вместо 1.25), чтобы был зазор */}
+              <sphereGeometry args={[1.2, 32, 32]} />
+              {/* Сделали непрозрачной и добавили эффект свечения */}
+              <meshStandardMaterial color="#ff00ff" emissive="#ff00ff" emissiveIntensity={0.5} />
+            </mesh>
+
+            {/* Метки вершин */}
+            <Text position={[-1.4, -1.4, 1.4]} fontSize={0.25} color="black">A</Text>
+            <Text position={[1.4, -1.4, 1.4]} fontSize={0.25} color="black">B</Text>
+            <Text position={[1.4, -1.4, -1.4]} fontSize={0.25} color="black">C</Text>
+            <Text position={[-1.4, -1.4, -1.4]} fontSize={0.25} color="black">D</Text>
+            <Text position={[-1.4, 1.4, 1.4]} fontSize={0.25} color="black">A1</Text>
+            <Text position={[1.4, 1.4, 1.4]} fontSize={0.25} color="black">B1</Text>
+            <Text position={[1.4, 1.4, -1.4]} fontSize={0.25} color="black">C1</Text>
+            <Text position={[-1.4, 1.4, -1.4]} fontSize={0.25} color="black">D1</Text>
+          </group>
+        );
+
+                case 'cube-section':
+        return (
+          <group>
+            {/* Куб (грани полупрозрачные, ребра четкие) */}
+            <mesh>
+              <boxGeometry args={[2.5, 2.5, 2.5]} />
+              <meshStandardMaterial color="#34d399" transparent opacity={0.2} />
+              <Edges scale={1} threshold={15} color="#064e3b" />
+            </mesh>
+            
+            {/* Диагональное сечение (рисуем линии, соединяющие вершины) */}
+            {/* Сечение проходит через вершины A, B, C1, D1 (или аналогичные) */}
+            <Line 
+              points={[
+                [-1.25, -1.25, 1.25], // Точка A (левый нижний передний)
+                [1.25, -1.25, 1.25],  // Точка B (правый нижний передний)
+                [1.25, 1.25, -1.25],  // Точка C1 (правый верхний задний)
+                [-1.25, 1.25, -1.25], // Точка D1 (левый верхний задний)
+                [-1.25, -1.25, 1.25]  // Возврат к A (замыкаем прямоугольник)
+              ]} 
+              color="orange" 
+              lineWidth={4} 
+            />
+
+            {/* Метки вершин */}
+            <Text position={[-1.4, -1.4, 1.4]} fontSize={0.25} color="black">A</Text>
+            <Text position={[1.4, -1.4, 1.4]} fontSize={0.25} color="black">B</Text>
+            <Text position={[1.4, -1.4, -1.4]} fontSize={0.25} color="black">C</Text>
+            <Text position={[-1.4, -1.4, -1.4]} fontSize={0.25} color="black">D</Text>
+            
+            <Text position={[-1.4, 1.4, 1.4]} fontSize={0.25} color="black">A1</Text>
+            <Text position={[1.4, 1.4, 1.4]} fontSize={0.25} color="black">B1</Text>
+            <Text position={[1.4, 1.4, -1.4]} fontSize={0.25} color="black">C1</Text>
+            <Text position={[-1.4, 1.4, -1.4]} fontSize={0.25} color="black">D1</Text>
+          </group>
+        );
       default:
         return null;
     }
