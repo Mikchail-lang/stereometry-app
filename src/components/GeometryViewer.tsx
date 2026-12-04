@@ -129,12 +129,17 @@ export default function GeometryViewer({ shapeId, highlight }: { shapeId?: strin
     }
   };
 
-  return (
+    return (
     <div className="w-full h-[400px] bg-slate-50 rounded-xl overflow-hidden border border-gray-200">
       <Canvas camera={{ position: [7, 7, 7], fov: 45 }}>
+        {/* Принудительно задаем светлый фон для 3D-сцены */}
+        <color attach="background" args={['#f8fafc']} />
+        
         <ambientLight intensity={0.5} />
         <directionalLight position={[10, 10, 10]} intensity={1} />
+        
         {renderGeometry()}
+        
         <ContactShadows position={[0, -1.5, 0]} opacity={0.4} scale={10} blur={2} far={4} />
         <OrbitControls enablePan={false} minDistance={3} maxDistance={15} />
       </Canvas>
