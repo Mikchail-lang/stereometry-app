@@ -54,7 +54,7 @@ export const generateTask = (topicId?: string): Task => {
       const b = Math.floor(Math.random() * 5) + 2;
       const c = Math.floor(Math.random() * 5) + 2;
       const d2 = a*a + b*b + c*c;
-      const d = Math.sqrt(d2);
+   
       return { 
         text: `В прямоугольном параллелепипеде ребра, выходящие из одной вершины, равны ${a}, ${b} и ${c}. Найдите квадрат диагонали параллелепипеда.`, 
         answer: d2, 
