@@ -6,7 +6,7 @@ import GeometryViewer from './GeometryViewer';
 import NetViewer from './NetViewer';
 
 export default function TaskTrainer({ topicId }: { topicId?: string }) {
-  const [task, setTask] = useState<Task>({ text: '', answer: 0, hints: [], shapeId: '' });
+ const [task, setTask] = useState<Task>({ text: '', answer: 0, hints: [], shapeId: 'cube' });
   const [input, setInput] = useState('');
   const [status, setStatus] = useState<'idle' | 'correct' | 'error'>('idle');
   const [hintsShown, setHintsShown] = useState(0);
@@ -39,8 +39,9 @@ export default function TaskTrainer({ topicId }: { topicId?: string }) {
   };
 
   // Определяем, какие кнопки подсветки показывать для текущей фигуры
-  const availableHighlights = () => {
+   const availableHighlights = () => {
     if (task.shapeId === 'cube') return [{ id: 'diagonal', label: 'Диагональ' }];
+    if (task.shapeId === 'parallelepiped') return [{ id: 'diagonal', label: 'Диагональ' }]; // <-- Добавили это
     if (task.shapeId === 'cylinder' || task.shapeId === 'cone') return [{ id: 'height', label: 'Высота (h)' }, { id: 'radius', label: 'Радиус (r)' }];
     if (task.shapeId === 'pyramid') return [{ id: 'height', label: 'Высота (h)' }];
     if (task.shapeId === 'sphere') return [{ id: 'radius', label: 'Радиус (r)' }];

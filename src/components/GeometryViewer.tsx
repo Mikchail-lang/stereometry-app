@@ -1,8 +1,8 @@
+
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Edges, ContactShadows, Line } from '@react-three/drei';
+import { OrbitControls, Edges, ContactShadows, Line, Text } from '@react-three/drei';
 
 export default function GeometryViewer({ shapeId, highlight }: { shapeId?: string; highlight?: string | null }) {
-  
   const renderGeometry = () => {
     switch (shapeId) {
       case 'cylinder':
@@ -31,7 +31,7 @@ export default function GeometryViewer({ shapeId, highlight }: { shapeId?: strin
             <Line points={[[0, 0, 0], [1.6, 0, 0]]} color="orange" lineWidth={3} visible={highlight === 'radius'} />
           </group>
         );
-      case 'cube':
+            case 'cube':
         return (
           <group>
             <mesh>
@@ -39,8 +39,43 @@ export default function GeometryViewer({ shapeId, highlight }: { shapeId?: strin
               <meshStandardMaterial color="#34d399" transparent opacity={0.6} />
               <Edges scale={1} threshold={15} color="#064e3b" />
             </mesh>
+            {/* Метки вершин для куба (обычные буквы и цифры) */}
+            <Text position={[-1.4, -1.4, 1.4]} fontSize={0.3} color="black">A</Text>
+            <Text position={[1.4, -1.4, 1.4]} fontSize={0.3} color="black">B</Text>
+            <Text position={[1.4, -1.4, -1.4]} fontSize={0.3} color="black">C</Text>
+            <Text position={[-1.4, -1.4, -1.4]} fontSize={0.3} color="black">D</Text>
+            
+            <Text position={[-1.4, 1.4, 1.4]} fontSize={0.3} color="black">A1</Text>
+            <Text position={[1.4, 1.4, 1.4]} fontSize={0.3} color="black">B1</Text>
+            <Text position={[1.4, 1.4, -1.4]} fontSize={0.3} color="black">C1</Text>
+            <Text position={[-1.4, 1.4, -1.4]} fontSize={0.3} color="black">D1</Text>
             {/* Диагональ куба */}
             <Line points={[[-1.25, -1.25, -1.25], [1.25, 1.25, 1.25]]} color="red" lineWidth={3} visible={highlight === 'diagonal'} />
+          </group>
+        );
+            case 'parallelepiped':
+        return (
+          <group>
+            <mesh>
+              {/* Размеры: 3 в ширину, 2 в высоту, 1.5 в глубину (вытянутая коробка) */}
+              <boxGeometry args={[3, 2, 1.5]} />
+              <meshStandardMaterial color="#818cf8" transparent opacity={0.6} />
+              <Edges scale={1} threshold={15} color="#312e81" />
+            </mesh>
+            
+            {/* Метки вершин (без индексов, чтобы не было квадратиков) */}
+            <Text position={[-1.6, -1.1, 0.9]} fontSize={0.25} color="black">A</Text>
+            <Text position={[1.6, -1.1, 0.9]} fontSize={0.25} color="black">B</Text>
+            <Text position={[1.6, -1.1, -0.9]} fontSize={0.25} color="black">C</Text>
+            <Text position={[-1.6, -1.1, -0.9]} fontSize={0.25} color="black">D</Text>
+            
+            <Text position={[-1.6, 1.1, 0.9]} fontSize={0.25} color="black">A1</Text>
+            <Text position={[1.6, 1.1, 0.9]} fontSize={0.25} color="black">B1</Text>
+            <Text position={[1.6, 1.1, -0.9]} fontSize={0.25} color="black">C1</Text>
+            <Text position={[-1.6, 1.1, -0.9]} fontSize={0.25} color="black">D1</Text>
+            
+            {/* Диагональ параллелепипеда (из левого нижнего угла в правый верхний) */}
+            <Line points={[[-1.5, -1, -0.75], [1.5, 1, 0.75]]} color="red" lineWidth={3} visible={highlight === 'diagonal'} />
           </group>
         );
       case 'pyramid':
