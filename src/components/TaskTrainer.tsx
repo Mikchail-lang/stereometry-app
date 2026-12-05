@@ -43,7 +43,7 @@ export default function TaskTrainer({ topicId }: { topicId?: string }) {
     if (task.shapeId === 'cube') return [{ id: 'diagonal', label: 'Диагональ' }];
     if (task.shapeId === 'parallelepiped') return [{ id: 'diagonal', label: 'Диагональ' }]; // <-- Добавили это
     if (task.shapeId === 'cylinder' || task.shapeId === 'cone') return [{ id: 'height', label: 'Высота (h)' }, { id: 'radius', label: 'Радиус (r)' }];
-    if (task.shapeId === 'pyramid') return [{ id: 'height', label: 'Высота (h)' }];
+     if (task.shapeId === 'pyramid') return [{ id: 'height', label: 'Высота (h)' }, { id: 'apothem', label: 'Апофема' }];
     if (task.shapeId === 'sphere') return [{ id: 'radius', label: 'Радиус (r)' }];
     return [];
   };

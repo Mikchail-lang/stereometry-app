@@ -2,15 +2,13 @@ export type Task = {
   text: string;
   answer: number;
   hints: string[];
-  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section';
+  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section' | 'prism';
 };
 
 export const generateTask = (topicId?: string): Task => {
-  // 1. МНОГОГРАННИКИ (Куб или Пирамида)
-   // 1. МНОГОГРАННИКИ (Куб и Параллелепипед)
-   // 1. МНОГОГРАННИКИ (Куб и Параллелепипед)
+  // 1. МНОГОГРАННИКИ (Куб, Параллелепипед, Призма, Пирамида)
   if (topicId === 'polyhedra') {
-    const type = Math.floor(Math.random() * 9); // Всего 9 типов задач
+    const type = Math.floor(Math.random() * 11); // 11 типов задач
     
     if (type === 0) {
       // Куб (объем)
@@ -56,40 +54,40 @@ export const generateTask = (topicId?: string): Task => {
       const d = Math.floor(Math.random() * 3) + 2;
       const v = d * d * d;
       return { text: `В куб вписана сфера с диаметром ${d}. Найдите объем куба.`, answer: v, shapeId: 'cube-with-sphere', hints: ["Если сфера вписана в куб, то её диаметр равен ребру куба.", `Значит, ребро куба a = ${d}. Формула объема: V = a³.`, `V = ${d}³ = ${v}`] };
-    } else {
+    } else if (type === 8) {
       // Диагональное сечение куба
       const a = Math.floor(Math.random() * 3) + 2;
       const s = a * a * Math.sqrt(2);
       return { text: `Ребро куба равно ${a}. Найдите площадь диагонального сечения куба.`, answer: Number(s.toFixed(2)), shapeId: 'cube-section', hints: ["Диагональное сечение куба — это прямоугольник со сторонами a и a√2.", `Площадь: S = a × a√2 = ${a} × ${a}√2 = ${a*a}√2.`, `S ≈ ${Number(s.toFixed(2))}`] };
+    } else if (type === 9) {
+      // Треугольная призма (Объем)
+      const s_osn = Math.floor(Math.random() * 5) + 2; 
+      const h = Math.floor(Math.random() * 4) + 2; 
+      const v = s_osn * h;
+      return { text: `В основании прямой призмы лежит треугольник площадью ${s_osn}. Высота призмы равна ${h}. Найдите объем призмы.`, answer: v, shapeId: 'prism', hints: ["Формула объема призмы: V = S_осн × h", `V = ${s_osn} × ${h}`, `V = ${v}`] };
+    } else {
+      // Правильная пирамида (Площадь боковой поверхности)
+      const a = Math.floor(Math.random() * 4) + 2; 
+      const ap = Math.floor(Math.random() * 4) + 3; 
+      const s = 0.5 * 4 * a * ap; 
+      return { text: `В правильной четырехугольной пирамиде сторона основания равна ${a}, апофема равна ${ap}. Найдите площадь боковой поверхности.`, answer: s, shapeId: 'pyramid', hints: ["Формула площади боковой поверхности пирамиды: S_бок = (1/2) × P_осн × ap", `Периметр основания (квадрата): P = 4 × ${a} = ${4*a}`, `S_бок = (1/2) × ${4*a} × ${ap} = ${s}`] };
     }
   }
-  
+
   // 2. ТЕЛА ВРАЩЕНИЯ (Ловушки на диаметр!)
   if (topicId === 'revolution') {
-    const type = Math.floor(Math.random() * 5); // Увеличили разброс до 5 типов задач
+    const type = Math.floor(Math.random() * 5);
     
     if (type === 0) {
-      // Цилиндр (дан радиус)
       const r = Math.floor(Math.random() * 4) + 2;
       const h = Math.floor(Math.random() * 4) + 2;
       return { text: `Цилиндр: радиус основания ${r}, высота ${h}. Найдите V/π.`, answer: r * r * h, shapeId: 'cylinder', hints: ["Формула: V = πr²h", `V/π = ${r}² × ${h}`, `V/π = ${r*r*h}`] };
     } else if (type === 1) {
-      // Цилиндр (ЛОВУШКА: дан диаметр)
-      const d = (Math.floor(Math.random() * 3) + 2) * 2; // Четный диаметр (4, 6, 8)
+      const d = (Math.floor(Math.random() * 3) + 2) * 2;
       const r = d / 2;
       const h = Math.floor(Math.random() * 4) + 2;
-      return { 
-        text: `Диаметр основания цилиндра равен ${d}, высота ${h}. Найдите объем, деленный на π (V/π).`, 
-        answer: r * r * h, 
-        shapeId: 'cylinder', 
-        hints: [
-          "⚠️ Внимание! В условии дан диаметр, а в формуле нужен радиус. Радиус = диаметр / 2.",
-          `Радиус r = ${d} / 2 = ${r}. Формула: V/π = r² × h`,
-          `Решение: ${r}² × ${h} = ${r*r} × ${h} = ${r*r*h}`
-        ] 
-      };
+      return { text: `Диаметр основания цилиндра равен ${d}, высота ${h}. Найдите объем, деленный на π (V/π).`, answer: r * r * h, shapeId: 'cylinder', hints: ["⚠️ Внимание! В условии дан диаметр, а в формуле нужен радиус. Радиус = диаметр / 2.", `Радиус r = ${d} / 2 = ${r}. Формула: V/π = r² × h`, `Решение: ${r}² × ${h} = ${r*r} × ${h} = ${r*r*h}`] };
     } else if (type === 2) {
-      // Шар (дан радиус)
       const isVolume = Math.random() > 0.5;
       const r = [3, 6, 9][Math.floor(Math.random() * 3)];
       if (isVolume) {
@@ -98,34 +96,14 @@ export const generateTask = (topicId?: string): Task => {
         return { text: `Радиус шара равен ${r}. Найдите площадь его поверхности, деленную на π (S/π).`, answer: 4 * r * r, shapeId: 'sphere', hints: ["Формула: S = 4πr²", `S/π = 4 × ${r}²`, `S/π = 4 × ${r*r} = ${4*r*r}`] };
       }
     } else if (type === 3) {
-      // Шар (ЛОВУШКА: дан диаметр)
       const d = [6, 12, 18][Math.floor(Math.random() * 3)];
       const r = d / 2;
-      return { 
-        text: `Диаметр шара равен ${d}. Найдите его объем, деленный на π (V/π).`, 
-        answer: (4 / 3) * r * r * r, 
-        shapeId: 'sphere', 
-        hints: [
-          "⚠️ Внимание! Сначала найди радиус. Радиус = диаметр / 2.",
-          `r = ${d} / 2 = ${r}. Формула: V/π = (4/3) × r³`,
-          `Решение: (4/3) × ${r}³ = (4 × ${r*r*r}) / 3 = ${(4/3)*r*r*r}`
-        ] 
-      };
+      return { text: `Диаметр шара равен ${d}. Найдите его объем, деленный на π (V/π).`, answer: (4 / 3) * r * r * r, shapeId: 'sphere', hints: ["⚠️ Внимание! Сначала найди радиус. Радиус = диаметр / 2.", `r = ${d} / 2 = ${r}. Формула: V/π = (4/3) × r³`, `Решение: (4/3) × ${r}³ = (4 × ${r*r*r}) / 3 = ${(4/3)*r*r*r}`] };
     } else {
-      // Конус (ЛОВУШКА: дан диаметр)
       const d = (Math.floor(Math.random() * 3) + 2) * 2; 
       const r = d / 2;
-      const h = [3, 6, 9][Math.floor(Math.random() * 3)]; // Кратно 3 для красивого ответа
-      return { 
-        text: `Диаметр основания конуса равен ${d}, высота ${h}. Найдите объем, деленный на π (V/π).`, 
-        answer: (1 / 3) * r * r * h, 
-        shapeId: 'cone', 
-        hints: [
-          "⚠️ В условии диаметр! Радиус = диаметр / 2.",
-          `r = ${d} / 2 = ${r}. Формула: V/π = (1/3) × r² × h`,
-          `Решение: (1/3) × ${r}² × ${h} = (1/3) × ${r*r} × ${h} = ${(1/3)*r*r*h}`
-        ] 
-      };
+      const h = [3, 6, 9][Math.floor(Math.random() * 3)];
+      return { text: `Диаметр основания конуса равен ${d}, высота ${h}. Найдите объем, деленный на π (V/π).`, answer: (1 / 3) * r * r * h, shapeId: 'cone', hints: ["⚠️ В условии диаметр! Радиус = диаметр / 2.", `r = ${d} / 2 = ${r}. Формула: V/π = (1/3) × r² × h`, `Решение: (1/3) × ${r}² × ${h} = (1/3) × ${r*r} × ${h} = ${(1/3)*r*r*h}`] };
     }
   }
 

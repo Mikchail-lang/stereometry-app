@@ -78,16 +78,22 @@ export default function GeometryViewer({ shapeId, highlight }: { shapeId?: strin
             <Line points={[[-1.5, -1, -0.75], [1.5, 1, 0.75]]} color="red" lineWidth={3} visible={highlight === 'diagonal'} />
           </group>
         );
-      case 'pyramid':
+            case 'pyramid':
         return (
           <group>
+            {/* Пирамида */}
             <mesh rotation={[0, Math.PI / 4, 0]}>
               <coneGeometry args={[2, 2.8, 4]} />
               <meshStandardMaterial color="#fbbf24" transparent opacity={0.6} />
               <Edges scale={1} threshold={15} color="#78350f" />
             </mesh>
-            {/* Высота пирамиды */}
+            
+            {/* Высота пирамиды (красная линия) */}
             <Line points={[[0, -1.4, 0], [0, 1.4, 0]]} color="red" lineWidth={3} visible={highlight === 'height'} />
+            
+            {/* Апофема (зеленая линия от вершины к середине ребра основания) */}
+            {/* Вершина пирамиды: [0, 1.4, 0]. Середина правого ребра основания: [1.4, -1.4, 0] */}
+            <Line points={[[0, 1.4, 0], [1.4, -1.4, 0]]} color="#10b981" lineWidth={3} visible={highlight === 'apothem'} />
           </group>
         );
       case 'cone':
@@ -188,6 +194,56 @@ export default function GeometryViewer({ shapeId, highlight }: { shapeId?: strin
             <Text position={[1.4, 1.4, 1.4]} fontSize={0.25} color="black">B1</Text>
             <Text position={[1.4, 1.4, -1.4]} fontSize={0.25} color="black">C1</Text>
             <Text position={[-1.4, 1.4, -1.4]} fontSize={0.25} color="black">D1</Text>
+          </group>
+        );
+                 case 'prism':
+        return (
+          <group>
+            {/* Прямая треугольная призма (стоит вертикально) */}
+            {/* Убираем поворот, просто цилиндр с 3 гранями */}
+            <mesh position={[0, 0, 0]} rotation={[0, Math.PI / 6, 0]}>
+              <cylinderGeometry args={[1.5, 1.5, 2.5, 3]} />
+              <meshStandardMaterial color="#f87171" transparent opacity={0.6} />
+              <Edges scale={1} threshold={15} color="#7f1d1d" />
+            </mesh>
+            
+            {/* Метки вершин (подбираем координаты под вертикальную призму) */}
+            {/* Нижнее основание */}
+            <Text position={[-1.3, -1.25, 0.75]} fontSize={0.2} color="black">A</Text>
+            <Text position={[1.3, -1.25, 0.75]} fontSize={0.2} color="black">B</Text>
+            <Text position={[0, -1.25, -1.5]} fontSize={0.2} color="black">C</Text>
+            
+            {/* Верхнее основание */}
+            <Text position={[-1.3, 1.25, 0.75]} fontSize={0.2} color="black">A1</Text>
+            <Text position={[1.3, 1.25, 0.75]} fontSize={0.2} color="black">B1</Text>
+            <Text position={[0, 1.25, -1.5]} fontSize={0.2} color="black">C1</Text>
+
+            {/* Высота призмы */}
+            <Line points={[[0, -1.25, 0], [0, 1.25, 0]]} color="red" lineWidth={3} visible={highlight === 'height'} />
+          </group>
+        );      case 'prism':
+        return (
+          <group>
+            {/* Прямая треугольная призма (стоит вертикально) */}
+            <mesh position={[0, 0, 0]} rotation={[0, Math.PI / 6, 0]}>
+              <cylinderGeometry args={[1.5, 1.5, 2.5, 3]} />
+              <meshStandardMaterial color="#f87171" transparent opacity={0.6} />
+              <Edges scale={1} threshold={15} color="#7f1d1d" />
+            </mesh>
+            
+            {/* Метки вершин (точные координаты для равностороннего треугольника) */}
+            {/* Нижнее основание */}
+            <Text position={[-1.3, -1.3, 0.75]} fontSize={0.2} color="black">A</Text>
+            <Text position={[1.3, -1.3, 0.75]} fontSize={0.2} color="black">B</Text>
+            <Text position={[0, -1.3, -1.5]} fontSize={0.2} color="black">C</Text>
+            
+            {/* Верхнее основание */}
+            <Text position={[-1.3, 1.3, 0.75]} fontSize={0.2} color="black">A1</Text>
+            <Text position={[1.3, 1.3, 0.75]} fontSize={0.2} color="black">B1</Text>
+            <Text position={[0, 1.3, -1.5]} fontSize={0.2} color="black">C1</Text>
+
+            {/* Высота призмы */}
+            <Line points={[[0, -1.25, 0], [0, 1.25, 0]]} color="red" lineWidth={3} visible={highlight === 'height'} />
           </group>
         );
       default:
