@@ -8,7 +8,7 @@ export type Task = {
 export const generateTask = (topicId?: string): Task => {
   // 1. МНОГОГРАННИКИ (Куб, Параллелепипед, Призма, Пирамида)
   if (topicId === 'polyhedra') {
-    const type = Math.floor(Math.random() * 11); // 11 типов задач
+    const type = Math.floor(Math.random() * 13); // 13 типов задач
     
     if (type === 0) {
       // Куб (объем)
@@ -65,12 +65,24 @@ export const generateTask = (topicId?: string): Task => {
       const h = Math.floor(Math.random() * 4) + 2; 
       const v = s_osn * h;
       return { text: `В основании прямой призмы лежит треугольник площадью ${s_osn}. Высота призмы равна ${h}. Найдите объем призмы.`, answer: v, shapeId: 'prism', hints: ["Формула объема призмы: V = S_осн × h", `V = ${s_osn} × ${h}`, `V = ${v}`] };
-    } else {
+    } else if (type === 10) {
       // Правильная пирамида (Площадь боковой поверхности)
       const a = Math.floor(Math.random() * 4) + 2; 
       const ap = Math.floor(Math.random() * 4) + 3; 
       const s = 0.5 * 4 * a * ap; 
       return { text: `В правильной четырехугольной пирамиде сторона основания равна ${a}, апофема равна ${ap}. Найдите площадь боковой поверхности.`, answer: s, shapeId: 'pyramid', hints: ["Формула площади боковой поверхности пирамиды: S_бок = (1/2) × P_осн × ap", `Периметр основания (квадрата): P = 4 × ${a} = ${4*a}`, `S_бок = (1/2) × ${4*a} × ${ap} = ${s}`] };
+    } else if (type === 11) {
+      // Прямоугольный параллелепипед (Расстояние между вершинами)
+      const a = Math.floor(Math.random() * 5) + 2; 
+      const b = Math.floor(Math.random() * 5) + 2; 
+      const c = Math.floor(Math.random() * 5) + 2; 
+      const d2 = a*a + b*b + c*c;
+      return { text: `В прямоугольном параллелепипеде ребра, выходящие из одной вершины, равны ${a}, ${b} и ${c}. Найдите квадрат расстояния между противоположными вершинами (квадрат диагонали).`, answer: d2, shapeId: 'parallelepiped', hints: ["Расстояние между противоположными вершинами — это диагональ параллелепипеда.", "Формула квадрата диагонали: d² = a² + b² + c²", `d² = ${a}² + ${b}² + ${c}² = ${a*a} + ${b*b} + ${c*c} = ${d2}`] };
+    } else {
+      // Куб (Расстояние между вершинами)
+      const a = Math.floor(Math.random() * 5) + 2;
+      const d2 = 3 * a * a; 
+      return { text: `Ребро куба равно ${a}. Найдите квадрат расстояния между противоположными вершинами куба.`, answer: d2, shapeId: 'cube', hints: ["Противоположные вершины куба соединены диагональю.", "Формула квадрата диагонали куба: d² = 3a²", `d² = 3 × ${a}² = 3 × ${a*a} = ${d2}`] };
     }
   }
 
