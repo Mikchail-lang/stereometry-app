@@ -298,6 +298,33 @@ export default function GeometryViewer({ shapeId, highlight }: { shapeId?: strin
             <Text position={[1.8, 0, 0]} fontSize={0.2} color="black">R</Text>
           </group>
         );
+                    case 'parallelepiped-with-sphere':
+        return (
+          <group>
+            {/* Коробка (куб 2x2x2) */}
+            <mesh>
+              <boxGeometry args={[2, 2, 2]} />
+              <meshStandardMaterial color="#818cf8" transparent opacity={0.15} />
+              <Edges scale={1} threshold={15} color="#312e81" />
+            </mesh>
+            
+            {/* Вписанная сфера (радиус = 1) */}
+            <mesh>
+              <sphereGeometry args={[1, 32, 32]} />
+              <meshStandardMaterial color="#ec4899" emissive="#ec4899" emissiveIntensity={0.3} />
+            </mesh>
+            
+            {/* Метки вершин */}
+            <Text position={[-1.1, -1.1, 1.1]} fontSize={0.25} color="black">A</Text>
+            <Text position={[1.1, -1.1, 1.1]} fontSize={0.25} color="black">B</Text>
+            <Text position={[1.1, -1.1, -1.1]} fontSize={0.25} color="black">C</Text>
+            <Text position={[-1.1, -1.1, -1.1]} fontSize={0.25} color="black">D</Text>
+            <Text position={[-1.1, 1.1, 1.1]} fontSize={0.25} color="black">A1</Text>
+            <Text position={[1.1, 1.1, 1.1]} fontSize={0.25} color="black">B1</Text>
+            <Text position={[1.1, 1.1, -1.1]} fontSize={0.25} color="black">C1</Text>
+            <Text position={[-1.1, 1.1, -1.1]} fontSize={0.25} color="black">D1</Text>
+          </group>
+        );
       default:
         return null;
     }

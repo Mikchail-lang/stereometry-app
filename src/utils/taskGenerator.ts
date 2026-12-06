@@ -2,13 +2,13 @@ export type Task = {
   text: string;
   answer: number;
   hints: string[];
-  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section' | 'prism' | 'cube-angle' | 'cylinder-with-sphere';
+  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section' | 'prism' | 'cube-angle' | 'cylinder-with-sphere' | 'parallelepiped-with-sphere';
 };
 
 export const generateTask = (topicId?: string): Task => {
   // 1. МНОГОГРАННИКИ
   if (topicId === 'polyhedra') {
-    const type = Math.floor(Math.random() * 14);
+    const type = Math.floor(Math.random() * 17); // 17 типов задач
     
     if (type === 0) {
       const a = Math.floor(Math.random() * 5) + 2;
@@ -77,10 +77,67 @@ export const generateTask = (topicId?: string): Task => {
           "Ответ: 30°"
         ] 
       };
+    } else if (type === 13) {
+      // Площадь поверхности куба через диагональ (3.9)
+      const d = [4, 6, 8, 10][Math.floor(Math.random() * 4)];
+      const s = 2 * d * d; // S = 2 * d^2
+      return { 
+        text: `Диагональ куба равна ${d}. Найдите площадь его поверхности.`, 
+        answer: s, 
+        shapeId: 'cube', 
+        hints: [
+          "Диагональ куба связана с ребром: d = a√3, отсюда a = d/√3.", 
+          "Площадь поверхности: S = 6a² = 6(d/√3)² = 6(d²/3) = 2d².",
+          `S = 2 × ${d}² = 2 × ${d*d} = ${s}`
+        ] 
+      };
+    } else if (type === 14) {
+      // Сфера, вписанная в параллелепипед (3.42)
+      const r = [2, 3, 4, 5][Math.floor(Math.random() * 4)];
+      const v = (2 * r) * (2 * r) * (2 * r); // V = (2r)^3 = 8r^3
+      return { 
+        text: `В прямоугольный параллелепипед вписана сфера с радиусом ${r}. Найдите объем параллелепипеда.`, 
+        answer: v, 
+        shapeId: 'parallelepiped-with-sphere', 
+        hints: [
+          "Если сфера вписана в прямоугольный параллелепипед, то это куб с ребром 2r.", 
+          `Объем куба: V = (2r)³ = (2 × ${r})³ = ${2*r}³.`,
+          `V = ${v}`
+        ] 
+      };
+    } else if (type === 15) {
+      // Переливание в призме (3.43, 3.44) - упрощенная задача
+      const h1 = [20, 30, 40][Math.floor(Math.random() * 3)]; // начальный уровень
+      const h2 = h1 + [3, 5, 7][Math.floor(Math.random() * 3)]; // уровень поднялся
+      const hDiff = h2 - h1;
+      // Объем детали = S_осн * hDiff. Но S_осн мы не знаем. 
+      // В реальной задаче нужно знать S_осн, но для простоты сгенерируем S_осн = 10 * h1 (чтобы было красиво)
+      const s_osn = 10; 
+      const v = s_osn * hDiff;
+      return { 
+        text: `В сосуд, имеющий форму правильной треугольной призмы, налили воду. Уровень воды поднялся с отметки ${h1} см до отметки ${h2} см. Найдите объем детали, если площадь основания сосуда равна ${s_osn} см².`, 
+        answer: v, 
+        shapeId: 'prism', 
+        hints: [
+          "Объем детали равен объему вытесненной воды.", 
+          "Объем вытесненной воды — это объем призмы с площадью основания S и высотой, равной разнице уровней.",
+          `h = ${h2} - ${h1} = ${hDiff}. V = S × h = ${s_osn} × ${hDiff} = ${v}`
+        ] 
+      };
     } else {
-      const a = Math.floor(Math.random() * 5) + 2;
-      const d2 = 3 * a * a; 
-      return { text: `Ребро куба равно ${a}. Найдите квадрат расстояния между противоположными вершинами куба.`, answer: d2, shapeId: 'cube', hints: ["Противоположные вершины куба соединены диагональю.", "Формула квадрата диагонали куба: d² = 3a²", `d² = 3 × ${a}² = 3 × ${a*a} = ${d2}`] };
+      // Отношения для призмы (3.64)
+      const k = Math.floor(Math.random() * 3) + 2;
+      const s = 70 * k * k; // Пример: было 70, стало 70 * k^2
+      return { 
+        text: `Площадь поверхности правильной треугольной призмы равна 70. Какой станет площадь поверхности призмы, если все её ребра увеличить в ${k} раза?`, 
+        answer: s, 
+        shapeId: 'prism', 
+        hints: [
+          "При увеличении всех ребер в k раз площадь поверхности увеличивается в k² раз.", 
+          `k = ${k}, значит k² = ${k*k}.`,
+          `Новая площадь = 70 × ${k*k} = ${s}`
+        ] 
+      };
     }
   }
 
