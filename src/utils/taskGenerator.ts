@@ -2,13 +2,13 @@ export type Task = {
   text: string;
   answer: number;
   hints: string[];
-  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section' | 'prism' | 'cube-angle';
+  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section' | 'prism' | 'cube-angle' | 'cylinder-with-sphere';
 };
 
 export const generateTask = (topicId?: string): Task => {
   // 1. МНОГОГРАННИКИ
   if (topicId === 'polyhedra') {
-    const type = Math.floor(Math.random() * 14); // 14 типов задач
+    const type = Math.floor(Math.random() * 14);
     
     if (type === 0) {
       const a = Math.floor(Math.random() * 5) + 2;
@@ -67,7 +67,6 @@ export const generateTask = (topicId?: string): Task => {
       const d2 = a*a + b*b + c*c;
       return { text: `В прямоугольном параллелепипеде ребра, выходящие из одной вершины, равны ${a}, ${b} и ${c}. Найдите квадрат расстояния между противоположными вершинами (квадрат диагонали).`, answer: d2, shapeId: 'parallelepiped', hints: ["Расстояние между противоположными вершинами — это диагональ параллелепипеда.", "Формула квадрата диагонали: d² = a² + b² + c²", `d² = ${a}² + ${b}² + ${c}² = ${a*a} + ${b*b} + ${c*c} = ${d2}`] };
     } else if (type === 12) {
-      // Угол между диагональю куба и плоскостью основания
       return { 
         text: `Найдите угол между диагональю куба и плоскостью его основания. Ответ дайте в градусах.`, 
         answer: 30, 
@@ -79,7 +78,6 @@ export const generateTask = (topicId?: string): Task => {
         ] 
       };
     } else {
-      // Куб (Расстояние между вершинами)
       const a = Math.floor(Math.random() * 5) + 2;
       const d2 = 3 * a * a; 
       return { text: `Ребро куба равно ${a}. Найдите квадрат расстояния между противоположными вершинами куба.`, answer: d2, shapeId: 'cube', hints: ["Противоположные вершины куба соединены диагональю.", "Формула квадрата диагонали куба: d² = 3a²", `d² = 3 × ${a}² = 3 × ${a*a} = ${d2}`] };
@@ -88,7 +86,8 @@ export const generateTask = (topicId?: string): Task => {
 
   // 2. ТЕЛА ВРАЩЕНИЯ
   if (topicId === 'revolution') {
-    const type = Math.floor(Math.random() * 5);
+    const type = Math.floor(Math.random() * 6);
+    
     if (type === 0) {
       const r = Math.floor(Math.random() * 4) + 2;
       const h = Math.floor(Math.random() * 4) + 2;
@@ -110,11 +109,24 @@ export const generateTask = (topicId?: string): Task => {
       const d = [6, 12, 18][Math.floor(Math.random() * 3)];
       const r = d / 2;
       return { text: `Диаметр шара равен ${d}. Найдите его объем, деленный на π (V/π).`, answer: (4 / 3) * r * r * r, shapeId: 'sphere', hints: ["⚠️ Внимание! Сначала найди радиус. Радиус = диаметр / 2.", `r = ${d} / 2 = ${r}. Формула: V/π = (4/3) × r³`, `Решение: (4/3) × ${r}³ = (4 × ${r*r*r}) / 3 = ${(4/3)*r*r*r}`] };
-    } else {
+    } else if (type === 4) {
       const d = (Math.floor(Math.random() * 3) + 2) * 2; 
       const r = d / 2;
       const h = [3, 6, 9][Math.floor(Math.random() * 3)];
       return { text: `Диаметр основания конуса равен ${d}, высота ${h}. Найдите объем, деленный на π (V/π).`, answer: (1 / 3) * r * r * h, shapeId: 'cone', hints: ["⚠️ В условии диаметр! Радиус = диаметр / 2.", `r = ${d} / 2 = ${r}. Формула: V/π = (1/3) × r² × h`, `Решение: (1/3) × ${r}² × ${h} = (1/3) × ${r*r} × ${h} = ${(1/3)*r*r*h}`] };
+    } else {
+      const r = [2, 3, 4][Math.floor(Math.random() * 3)]; 
+      const v_cyl = 2 * r * r * r;
+      return { 
+        text: `Шар вписан в цилиндр. Радиус шара равен ${r}. Найдите объем цилиндра, деленный на π (V/π).`, 
+        answer: v_cyl, 
+        shapeId: 'cylinder-with-sphere', 
+        hints: [
+          "Если шар вписан в цилиндр, то высота цилиндра равна диаметру шара: h = 2R.", 
+          "Формула объема цилиндра: V = πR²h. Подставляем h = 2R: V = 2πR³.",
+          `V/π = 2 × ${r}³ = 2 × ${r*r*r} = ${v_cyl}`
+        ] 
+      };
     }
   }
 

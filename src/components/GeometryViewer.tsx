@@ -277,6 +277,27 @@ export default function GeometryViewer({ shapeId, highlight }: { shapeId?: strin
             <Text position={[-1.4, 1.4, -1.4]} fontSize={0.25} color="black">D1</Text>
           </group>
         );
+              case 'cylinder-with-sphere':
+        return (
+          <group>
+            {/* Цилиндр (высота = 2R, радиус = R) */}
+            <mesh>
+              <cylinderGeometry args={[1.5, 1.5, 3, 32]} />
+              <meshStandardMaterial color="#60a5fa" transparent opacity={0.15} />
+              <Edges scale={1} threshold={15} color="#1e3a8a" />
+            </mesh>
+            
+            {/* Вписанный шар (радиус = 1.5) */}
+            <mesh>
+              <sphereGeometry args={[1.5, 32, 32]} />
+              <meshStandardMaterial color="#ec4899" emissive="#ec4899" emissiveIntensity={0.3} />
+            </mesh>
+
+            {/* Метки для наглядности (опционально) */}
+            <Text position={[0, 1.8, 0]} fontSize={0.2} color="black">h = 2R</Text>
+            <Text position={[1.8, 0, 0]} fontSize={0.2} color="black">R</Text>
+          </group>
+        );
       default:
         return null;
     }
