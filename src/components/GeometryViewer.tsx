@@ -221,7 +221,8 @@ export default function GeometryViewer({ shapeId, highlight }: { shapeId?: strin
             {/* Высота призмы */}
             <Line points={[[0, -1.25, 0], [0, 1.25, 0]]} color="red" lineWidth={3} visible={highlight === 'height'} />
           </group>
-        );      case 'prism':
+        );     
+        case 'prism':
         return (
           <group>
             {/* Прямая треугольная призма (стоит вертикально) */}
@@ -244,6 +245,36 @@ export default function GeometryViewer({ shapeId, highlight }: { shapeId?: strin
 
             {/* Высота призмы */}
             <Line points={[[0, -1.25, 0], [0, 1.25, 0]]} color="red" lineWidth={3} visible={highlight === 'height'} />
+          </group>
+        );
+                    case 'cube-angle':
+        return (
+          <group>
+            {/* Куб */}
+            <mesh>
+              <boxGeometry args={[2.5, 2.5, 2.5]} />
+              <meshStandardMaterial color="#34d399" transparent opacity={0.2} />
+              <Edges scale={1} threshold={15} color="#064e3b" />
+            </mesh>
+            
+            {/* Диагональ куба (красная линия) - от нижней левой к верхней правой */}
+            <Line points={[[-1.25, -1.25, -1.25], [1.25, 1.25, 1.25]]} color="red" lineWidth={3} />
+            
+            {/* Проекция диагонали на основание (синяя линия) - от нижней левой к нижней правой */}
+            <Line points={[[-1.25, -1.25, -1.25], [1.25, -1.25, 1.25]]} color="blue" lineWidth={2} />
+
+            {/* Вторая сторона угла (желтая линия) - от верхней точки диагонали к концу синей линии */}
+            <Line points={[[1.25, 1.25, 1.25], [1.25, -1.25, 1.25]]} color="#fbbf24" lineWidth={3} />
+
+            {/* Метки вершин */}
+            <Text position={[-1.4, -1.4, 1.4]} fontSize={0.25} color="black">A</Text>
+            <Text position={[1.4, -1.4, 1.4]} fontSize={0.25} color="black">B</Text>
+            <Text position={[1.4, -1.4, -1.4]} fontSize={0.25} color="black">C</Text>
+            <Text position={[-1.4, -1.4, -1.4]} fontSize={0.25} color="black">D</Text>
+            <Text position={[-1.4, 1.4, 1.4]} fontSize={0.25} color="black">A1</Text>
+            <Text position={[1.4, 1.4, 1.4]} fontSize={0.25} color="black">B1</Text>
+            <Text position={[1.4, 1.4, -1.4]} fontSize={0.25} color="black">C1</Text>
+            <Text position={[-1.4, 1.4, -1.4]} fontSize={0.25} color="black">D1</Text>
           </group>
         );
       default:
