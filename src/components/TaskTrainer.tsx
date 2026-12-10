@@ -99,9 +99,9 @@ export default function TaskTrainer({ topicId }: { topicId?: string }) {
         <div className="flex justify-between items-start mb-4">
           <h3 className="text-lg font-semibold text-gray-800">Задача</h3>
           {hintsShown < task.hints.length && (
-            <button 
+           <button 
               onClick={() => setHintsShown(prev => prev + 1)}
-              className="text-sm bg-yellow-100 text-yellow-800 px-3 py-1 rounded-lg hover:bg-yellow-200 transition font-medium"
+              className="text-md bg-yellow-100 text-yellow-800 px-4 py-2 rounded-lg hover:bg-yellow-200 transition-all duration-200 transform hover:scale-105 font-medium shadow-sm"
             >
               💡 Подсказка {hintsShown + 1}
             </button>
@@ -127,9 +127,12 @@ export default function TaskTrainer({ topicId }: { topicId?: string }) {
             value={input}
             onChange={(e) => { setInput(e.target.value); setStatus('idle'); }}
             placeholder="Ваш ответ..."
-            className="border-2 border-gray-200 rounded-lg px-4 py-2 w-32 focus:outline-none focus:border-blue-500"
+           className="border-2 border-gray-200 rounded-lg px-4 py-3 text-lg w-40 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all"
           />
-          <button onClick={handleCheck} className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition">
+            <button 
+            onClick={handleCheck} 
+            className="bg-blue-600 hover:bg-blue-700 text-white text-lg font-medium py-3 px-8 rounded-xl transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-md"
+          >
             Проверить
           </button>
         </div>

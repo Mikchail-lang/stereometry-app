@@ -56,26 +56,26 @@ function MainMenu() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {topics.map((topic) => (
             <div 
               key={topic.id}
               onClick={() => navigate(`/trainer/${topic.id}`)}
-              className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer border border-gray-100 flex items-center gap-4"
+              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 cursor-pointer border border-gray-100 flex items-center gap-6 group"
             >
-              <div className="text-4xl bg-gray-50 p-3 rounded-xl">{topic.icon}</div>
+              <div className="text-5xl bg-gray-50 p-4 rounded-xl group-hover:scale-110 transition-transform duration-300">{topic.icon}</div>
               <div>
-                <h2 className="text-xl font-semibold text-gray-800">{topic.title}</h2>
-                <p className="text-sm text-gray-500">{topic.desc}</p>
+                <h2 className="text-2xl font-semibold text-gray-800">{topic.title}</h2>
+                <p className="text-md text-gray-500">{topic.desc}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-10 text-center">
+        <div className="mt-12 text-center">
           <button 
             onClick={() => navigate('/exam')}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-bold py-4 px-10 rounded-2xl shadow-lg transition transform hover:scale-105"
+            className="bg-indigo-600 hover:bg-indigo-700 text-white text-xl font-bold py-5 px-12 rounded-2xl shadow-lg transition-all duration-300 transform hover:scale-105 active:scale-95"
           >
             🎓 Пройти режим Экзамена (10 задач)
           </button>
