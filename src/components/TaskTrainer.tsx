@@ -1,3 +1,4 @@
+import SectionViewer from './SectionViewer';
 import { useState, useEffect } from 'react';
 import { addSolvedTask } from '../utils/storage';
 import { generateTask } from '../utils/taskGenerator';
@@ -6,7 +7,7 @@ import GeometryViewer from './GeometryViewer';
 import NetViewer from './NetViewer';
 
 export default function TaskTrainer({ topicId }: { topicId?: string }) {
- const [task, setTask] = useState<Task>({ text: '', answer: 0, hints: [], shapeId: 'cube' });
+  const [task, setTask] = useState<Task>({ text: '', answer: 0, hints: [], shapeId: 'cube' });
   const [input, setInput] = useState('');
   const [status, setStatus] = useState<'idle' | 'correct' | 'error'>('idle');
   const [hintsShown, setHintsShown] = useState(0);
@@ -20,30 +21,30 @@ export default function TaskTrainer({ topicId }: { topicId?: string }) {
     setInput('');
     setStatus('idle');
     setHintsShown(0);
-    setViewMode('3d'); // Сбрасываем вид при новой задаче
-    setHighlight(null); // Сбрасываем подсветку
+    setViewMode('3d');
+    setHighlight(null);
   };
 
   useEffect(() => {
     handleNext();
   }, [topicId]);
 
-   const handleCheck = () => {
+  const handleCheck = () => {
     const numericInput = parseFloat(input.replace(',', '.'));
     if (numericInput === task.answer) {
       setStatus('correct');
-      addSolvedTask(); // <-- Сохраняем прогресс!
+      addSolvedTask();
     } else {
       setStatus('error');
     }
   };
 
-  // Определяем, какие кнопки подсветки показывать для текущей фигуры
-   const availableHighlights = () => {
+  const availableHighlights = () => {
+    if (task.shapeId === 'section-2d') return [];
     if (task.shapeId === 'cube') return [{ id: 'diagonal', label: 'Диагональ' }];
-    if (task.shapeId === 'parallelepiped') return [{ id: 'diagonal', label: 'Диагональ' }]; // <-- Добавили это
+    if (task.shapeId === 'parallelepiped') return [{ id: 'diagonal', label: 'Диагональ' }];
     if (task.shapeId === 'cylinder' || task.shapeId === 'cone') return [{ id: 'height', label: 'Высота (h)' }, { id: 'radius', label: 'Радиус (r)' }];
-     if (task.shapeId === 'pyramid') return [{ id: 'height', label: 'Высота (h)' }, { id: 'apothem', label: 'Апофема' }];
+    if (task.shapeId === 'pyramid') return [{ id: 'height', label: 'Высота (h)' }, { id: 'apothem', label: 'Апофема' }];
     if (task.shapeId === 'sphere') return [{ id: 'radius', label: 'Радиус (r)' }];
     return [];
   };
@@ -68,10 +69,14 @@ export default function TaskTrainer({ topicId }: { topicId?: string }) {
         </div>
       </div>
 
-      {/* Отрисовка либо 3D, либо Развертки */}
+      {/* Отрисовка либо 3D, либо Развертки (ИСПРАВЛЕНО: теперь только один блок) */}
       <div className="mb-4 relative">
         {viewMode === '3d' ? (
-          <GeometryViewer shapeId={task.shapeId} highlight={highlight} />
+          task.shapeId === 'section-2d' ? (
+            <SectionViewer />
+          ) : (
+            <GeometryViewer shapeId={task.shapeId} highlight={highlight} />
+          )
         ) : (
           <div className="w-full h-[400px] bg-slate-50 rounded-xl overflow-hidden border border-gray-200 flex items-center justify-center">
             <NetViewer shapeId={task.shapeId} />
@@ -99,7 +104,7 @@ export default function TaskTrainer({ topicId }: { topicId?: string }) {
         <div className="flex justify-between items-start mb-4">
           <h3 className="text-lg font-semibold text-gray-800">Задача</h3>
           {hintsShown < task.hints.length && (
-           <button 
+            <button 
               onClick={() => setHintsShown(prev => prev + 1)}
               className="text-md bg-yellow-100 text-yellow-800 px-4 py-2 rounded-lg hover:bg-yellow-200 transition-all duration-200 transform hover:scale-105 font-medium shadow-sm"
             >
@@ -127,9 +132,9 @@ export default function TaskTrainer({ topicId }: { topicId?: string }) {
             value={input}
             onChange={(e) => { setInput(e.target.value); setStatus('idle'); }}
             placeholder="Ваш ответ..."
-           className="border-2 border-gray-200 rounded-lg px-4 py-3 text-lg w-40 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all"
+            className="border-2 border-gray-200 rounded-lg px-4 py-3 text-lg w-40 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all"
           />
-            <button 
+          <button 
             onClick={handleCheck} 
             className="bg-blue-600 hover:bg-blue-700 text-white text-lg font-medium py-3 px-8 rounded-xl transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-md"
           >

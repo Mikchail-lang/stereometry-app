@@ -2,13 +2,13 @@ export type Task = {
   text: string;
   answer: number;
   hints: string[];
-  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section' | 'prism' | 'cube-angle' | 'cylinder-with-sphere' | 'parallelepiped-with-sphere';
+  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section' | 'prism' | 'cube-angle' | 'cylinder-with-sphere' | 'parallelepiped-with-sphere' | 'section-2d';
 };
 
 export const generateTask = (topicId?: string): Task => {
   // 1. МНОГОГРАННИКИ
   if (topicId === 'polyhedra') {
-    const type = Math.floor(Math.random() * 17); // 17 типов задач
+   const type = Math.floor(Math.random() * 17); // 18 типов задач
     
     if (type === 0) {
       const a = Math.floor(Math.random() * 5) + 2;
@@ -110,8 +110,6 @@ export const generateTask = (topicId?: string): Task => {
       const h1 = [20, 30, 40][Math.floor(Math.random() * 3)]; // начальный уровень
       const h2 = h1 + [3, 5, 7][Math.floor(Math.random() * 3)]; // уровень поднялся
       const hDiff = h2 - h1;
-      // Объем детали = S_осн * hDiff. Но S_осн мы не знаем. 
-      // В реальной задаче нужно знать S_осн, но для простоты сгенерируем S_осн = 10 * h1 (чтобы было красиво)
       const s_osn = 10; 
       const v = s_osn * hDiff;
       return { 
@@ -124,10 +122,10 @@ export const generateTask = (topicId?: string): Task => {
           `h = ${h2} - ${h1} = ${hDiff}. V = S × h = ${s_osn} × ${hDiff} = ${v}`
         ] 
       };
-    } else {
+       } else if (type === 16) {
       // Отношения для призмы (3.64)
       const k = Math.floor(Math.random() * 3) + 2;
-      const s = 70 * k * k; // Пример: было 70, стало 70 * k^2
+      const s = 70 * k * k;
       return { 
         text: `Площадь поверхности правильной треугольной призмы равна 70. Какой станет площадь поверхности призмы, если все её ребра увеличить в ${k} раза?`, 
         answer: s, 
@@ -139,7 +137,9 @@ export const generateTask = (topicId?: string): Task => {
         ] 
       };
     }
-  }
+  } // <-- ЗДЕСЬ ДОЛЖНА БЫТЬ ТОЛЬКО ОДНА ЗАКРЫВАЮЩАЯ СКОБКА
+
+   
 
   // 2. ТЕЛА ВРАЩЕНИЯ
   if (topicId === 'revolution') {
