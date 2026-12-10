@@ -2,13 +2,13 @@ export type Task = {
   text: string;
   answer: number;
   hints: string[];
-  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section' | 'prism' | 'cube-angle' | 'cylinder-with-sphere' | 'parallelepiped-with-sphere' | 'section-2d';
+  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section' | 'prism' | 'cube-angle' | 'cylinder-with-sphere' | 'parallelepiped-with-sphere' | 'section-2d' | 'cone-with-sphere';
 };
 
 export const generateTask = (topicId?: string): Task => {
   // 1. МНОГОГРАННИКИ
   if (topicId === 'polyhedra') {
-   const type = Math.floor(Math.random() * 17); // 18 типов задач
+    const type = Math.floor(Math.random() * 17); // 17 типов задач
     
     if (type === 0) {
       const a = Math.floor(Math.random() * 5) + 2;
@@ -78,9 +78,8 @@ export const generateTask = (topicId?: string): Task => {
         ] 
       };
     } else if (type === 13) {
-      // Площадь поверхности куба через диагональ (3.9)
       const d = [4, 6, 8, 10][Math.floor(Math.random() * 4)];
-      const s = 2 * d * d; // S = 2 * d^2
+      const s = 2 * d * d;
       return { 
         text: `Диагональ куба равна ${d}. Найдите площадь его поверхности.`, 
         answer: s, 
@@ -92,9 +91,8 @@ export const generateTask = (topicId?: string): Task => {
         ] 
       };
     } else if (type === 14) {
-      // Сфера, вписанная в параллелепипед (3.42)
       const r = [2, 3, 4, 5][Math.floor(Math.random() * 4)];
-      const v = (2 * r) * (2 * r) * (2 * r); // V = (2r)^3 = 8r^3
+      const v = (2 * r) * (2 * r) * (2 * r);
       return { 
         text: `В прямоугольный параллелепипед вписана сфера с радиусом ${r}. Найдите объем параллелепипеда.`, 
         answer: v, 
@@ -106,9 +104,8 @@ export const generateTask = (topicId?: string): Task => {
         ] 
       };
     } else if (type === 15) {
-      // Переливание в призме (3.43, 3.44) - упрощенная задача
-      const h1 = [20, 30, 40][Math.floor(Math.random() * 3)]; // начальный уровень
-      const h2 = h1 + [3, 5, 7][Math.floor(Math.random() * 3)]; // уровень поднялся
+      const h1 = [20, 30, 40][Math.floor(Math.random() * 3)];
+      const h2 = h1 + [3, 5, 7][Math.floor(Math.random() * 3)];
       const hDiff = h2 - h1;
       const s_osn = 10; 
       const v = s_osn * hDiff;
@@ -122,8 +119,7 @@ export const generateTask = (topicId?: string): Task => {
           `h = ${h2} - ${h1} = ${hDiff}. V = S × h = ${s_osn} × ${hDiff} = ${v}`
         ] 
       };
-       } else if (type === 16) {
-      // Отношения для призмы (3.64)
+    } else {
       const k = Math.floor(Math.random() * 3) + 2;
       const s = 70 * k * k;
       return { 
@@ -137,13 +133,12 @@ export const generateTask = (topicId?: string): Task => {
         ] 
       };
     }
-  } // <-- ЗДЕСЬ ДОЛЖНА БЫТЬ ТОЛЬКО ОДНА ЗАКРЫВАЮЩАЯ СКОБКА
-
-   
+  }
 
   // 2. ТЕЛА ВРАЩЕНИЯ
+   // 2. ТЕЛА ВРАЩЕНИЯ
   if (topicId === 'revolution') {
-    const type = Math.floor(Math.random() * 6);
+   const type = Math.floor(Math.random() * 7); // 7 типов задач (0-6)
     
     if (type === 0) {
       const r = Math.floor(Math.random() * 4) + 2;
@@ -171,7 +166,8 @@ export const generateTask = (topicId?: string): Task => {
       const r = d / 2;
       const h = [3, 6, 9][Math.floor(Math.random() * 3)];
       return { text: `Диаметр основания конуса равен ${d}, высота ${h}. Найдите объем, деленный на π (V/π).`, answer: (1 / 3) * r * r * h, shapeId: 'cone', hints: ["⚠️ В условии диаметр! Радиус = диаметр / 2.", `r = ${d} / 2 = ${r}. Формула: V/π = (1/3) × r² × h`, `Решение: (1/3) × ${r}² × ${h} = (1/3) × ${r*r} × ${h} = ${(1/3)*r*r*h}`] };
-    } else {
+    } else if (type === 5) {
+      // Шар вписан в цилиндр
       const r = [2, 3, 4][Math.floor(Math.random() * 3)]; 
       const v_cyl = 2 * r * r * r;
       return { 
@@ -182,6 +178,20 @@ export const generateTask = (topicId?: string): Task => {
           "Если шар вписан в цилиндр, то высота цилиндра равна диаметру шара: h = 2R.", 
           "Формула объема цилиндра: V = πR²h. Подставляем h = 2R: V = 2πR³.",
           `V/π = 2 × ${r}³ = 2 × ${r*r*r} = ${v_cyl}`
+        ] 
+      };
+    } else {
+      // Шар вписан в конус (НОВЫЙ ТИП)
+      const r = [2, 3, 4][Math.floor(Math.random() * 3)]; 
+      const v = (4 / 3) * r * r * r;
+      return { 
+        text: `Шар вписан в конус. Радиус шара равен ${r}. Найдите объем шара, деленный на π (V/π).`, 
+        answer: v, 
+        shapeId: 'cone-with-sphere', 
+        hints: [
+          "Формула объема шара: V = (4/3)πr³", 
+          `V/π = (4/3) × ${r}³ = (4 × ${r*r*r}) / 3`,
+          `V/π = ${v}`
         ] 
       };
     }
