@@ -2,7 +2,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig(({ command }) => ({
+// Определяем, где мы находимся: на Vercel или на GitHub Pages
+const isVercel = process.env.VERCEL === '1';
+const basePath = isVercel ? '/' : '/stereometry-app/';
+
+export default defineConfig({
   plugins: [
     react(),
     VitePWA({
@@ -22,7 +26,5 @@ export default defineConfig(({ command }) => ({
       }
     })
   ],
-  // Если мы собираем проект для Vercel (команда build), base должен быть '/'
-  // Если для GitHub Pages, то '/stereometry-app/'
-  base: '/',
-}))
+  base: basePath,
+})

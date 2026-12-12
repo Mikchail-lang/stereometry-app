@@ -18,7 +18,6 @@ function MainMenu() {
   const [stats, setStats] = useState<Stats>({ totalSolved: 0, streak: 0, lastDate: '', bestExam: 0 });
 
   useEffect(() => {
-    // При заходе на главную страницу проверяем "ударный режим"
     const updatedStats = registerVisit();
     setStats(updatedStats);
   }, []);
@@ -29,7 +28,6 @@ function MainMenu() {
         <h1 className="text-3xl font-bold text-gray-800 mb-2 text-center">Задание №3 (Стереометрия)</h1>
         <p className="text-gray-500 text-center mb-6">Выберите тему для тренировки</p>
         
-        {/* Дашборд со статистикой */}
         <div className="flex flex-wrap justify-center gap-4 mb-10">
           <div className="bg-white px-6 py-3 rounded-2xl shadow-sm border border-orange-100 flex items-center gap-3">
             <span className="text-3xl">🔥</span>
@@ -56,7 +54,7 @@ function MainMenu() {
           </div>
         </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {topics.map((topic) => (
             <div 
               key={topic.id}
@@ -110,8 +108,12 @@ function Trainer() {
 }
 
 export default function App() {
+  // Определяем платформу для правильного роутинга
+  const isVercel = window.location.hostname.includes('vercel.app');
+  const baseName = isVercel ? '/' : '/stereometry-app/';
+
   return (
-    <BrowserRouter basename="/">
+    <BrowserRouter basename={baseName}>
       <Routes>
         <Route path="/" element={<MainMenu />} />
         <Route path="/trainer/:topicId" element={<Trainer />} />
