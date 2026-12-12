@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { VitePWA } from 'vite-plugin-pwa' // <-- Импортируем плагин
+import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     react(),
     VitePWA({
@@ -12,23 +12,17 @@ export default defineConfig({
         name: 'Стереометрия ЕГЭ',
         short_name: 'Стереометрия',
         description: 'Интерактивный тренажер для подготовки к заданию №3 базового ЕГЭ',
-        theme_color: '#4f46e5', // Фиолетовый цвет (как у кнопки Экзамена)
+        theme_color: '#4f46e5',
         background_color: '#f3f4f6',
-        display: 'standalone', // Открывать на весь экран без адресной строки
+        display: 'standalone',
         icons: [
-          {
-            src: 'icon-192.png',
-            sizes: '192x192',
-            type: 'image/png'
-          },
-          {
-            src: 'icon-512.png',
-            sizes: '512x512',
-            type: 'image/png'
-          }
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }
         ]
       }
     })
   ],
-  base: '/stereometry-app/', // Не забудьте, это должно остаться здесь!
-})
+  // Если мы собираем проект для Vercel (команда build), base должен быть '/'
+  // Если для GitHub Pages, то '/stereometry-app/'
+  base: command === 'build' && process.env.VERCEL ? '/' : '/stereometry-app/',
+}))
