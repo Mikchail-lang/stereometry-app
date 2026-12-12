@@ -111,7 +111,7 @@ function Trainer() {
 
 export default function App() {
   return (
-    <BrowserRouter basename="/stereometry-app/">
+    <BrowserRouter basename="/">
       <Routes>
         <Route path="/" element={<MainMenu />} />
         <Route path="/trainer/:topicId" element={<Trainer />} />

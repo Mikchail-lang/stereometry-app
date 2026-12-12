@@ -24,5 +24,5 @@ export default defineConfig(({ command }) => ({
   ],
   // Если мы собираем проект для Vercel (команда build), base должен быть '/'
   // Если для GitHub Pages, то '/stereometry-app/'
-  base: command === 'build' && process.env.VERCEL ? '/' : '/stereometry-app/',
+  base: '/',
 }))
