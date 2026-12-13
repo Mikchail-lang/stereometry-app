@@ -2,13 +2,13 @@ export type Task = {
   text: string;
   answer: number;
   hints: string[];
-  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section' | 'prism' | 'cube-angle' | 'cylinder-with-sphere' | 'parallelepiped-with-sphere' | 'section-2d' | 'cone-with-sphere';
+  shapeId: 'cube' | 'parallelepiped' | 'pyramid' | 'cylinder' | 'cone' | 'sphere' | 'ratio-group' | 'cube-with-sphere' | 'cube-section' | 'prism' | 'cube-angle' | 'cylinder-with-sphere' | 'parallelepiped-with-sphere' | 'section-2d' | 'cone-with-sphere' | 'skew-lines';
 };
 
 export const generateTask = (topicId?: string): Task => {
   // 1. МНОГОГРАННИКИ
   if (topicId === 'polyhedra') {
-    const type = Math.floor(Math.random() * 17); // 17 типов задач
+    const type = Math.floor(Math.random() * 18); // 18 типов задач
     
     if (type === 0) {
       const a = Math.floor(Math.random() * 5) + 2;
@@ -119,7 +119,7 @@ export const generateTask = (topicId?: string): Task => {
           `h = ${h2} - ${h1} = ${hDiff}. V = S × h = ${s_osn} × ${hDiff} = ${v}`
         ] 
       };
-    } else {
+    } else if (type === 16) {
       const k = Math.floor(Math.random() * 3) + 2;
       const s = 70 * k * k;
       return { 
@@ -132,13 +132,24 @@ export const generateTask = (topicId?: string): Task => {
           `Новая площадь = 70 × ${k*k} = ${s}`
         ] 
       };
+    } else {
+      // Скрещивающиеся прямые (2D-чертеж)
+      return { 
+        text: `В кубе найдите угол между скрещивающимися прямыми A₁B₁ и BC₁. Ответ дайте в градусах.`, 
+        answer: 60, 
+        shapeId: 'skew-lines', 
+        hints: [
+          "Скрещивающиеся прямые — это прямые, которые не лежат в одной плоскости и не пересекаются.", 
+          "Для нахождения угла между ними нужно параллельно перенести одну из прямых так, чтобы они пересеклись.", 
+          "В кубе угол между ребром и диагональю грани (например, A₁B₁ и BC₁) всегда равен 60°."
+        ] 
+      };
     }
   }
 
   // 2. ТЕЛА ВРАЩЕНИЯ
-   // 2. ТЕЛА ВРАЩЕНИЯ
   if (topicId === 'revolution') {
-   const type = Math.floor(Math.random() * 7); // 7 типов задач (0-6)
+    const type = Math.floor(Math.random() * 7); // 7 типов задач
     
     if (type === 0) {
       const r = Math.floor(Math.random() * 4) + 2;
@@ -181,7 +192,7 @@ export const generateTask = (topicId?: string): Task => {
         ] 
       };
     } else {
-      // Шар вписан в конус (НОВЫЙ ТИП)
+      // Шар вписан в конус
       const r = [2, 3, 4][Math.floor(Math.random() * 3)]; 
       const v = (4 / 3) * r * r * r;
       return { 

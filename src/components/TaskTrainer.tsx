@@ -1,3 +1,4 @@
+import SkewLinesViewer from './SkewLinesViewer';
 import SectionViewer from './SectionViewer';
 import { useState, useEffect } from 'react';
 import { addSolvedTask } from '../utils/storage';
@@ -40,7 +41,7 @@ export default function TaskTrainer({ topicId }: { topicId?: string }) {
   };
 
   const availableHighlights = () => {
-    if (task.shapeId === 'section-2d') return [];
+    if (task.shapeId === 'section-2d' || task.shapeId === 'skew-lines') return [];
     if (task.shapeId === 'cube') return [{ id: 'diagonal', label: 'Диагональ' }];
     if (task.shapeId === 'parallelepiped') return [{ id: 'diagonal', label: 'Диагональ' }];
     if (task.shapeId === 'cylinder' || task.shapeId === 'cone') return [{ id: 'height', label: 'Высота (h)' }, { id: 'radius', label: 'Радиус (r)' }];
@@ -69,11 +70,13 @@ export default function TaskTrainer({ topicId }: { topicId?: string }) {
         </div>
       </div>
 
-      {/* Отрисовка либо 3D, либо Развертки (ИСПРАВЛЕНО: теперь только один блок) */}
+      {/* Отрисовка либо 3D, либо Развертки */}
       <div className="mb-4 relative">
         {viewMode === '3d' ? (
           task.shapeId === 'section-2d' ? (
             <SectionViewer />
+          ) : task.shapeId === 'skew-lines' ? (
+            <SkewLinesViewer />
           ) : (
             <GeometryViewer shapeId={task.shapeId} highlight={highlight} />
           )
@@ -126,7 +129,7 @@ export default function TaskTrainer({ topicId }: { topicId?: string }) {
           </div>
         )}
 
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
           <input
             type="text"
             value={input}
