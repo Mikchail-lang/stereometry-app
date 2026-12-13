@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route, useNavigate, useParams, Link } from 'reac
 import TaskTrainer from './components/TaskTrainer';
 import ExamMode from './components/ExamMode';
 import FormulaReference from './components/FormulaReference';
+import Flashcards from './components/Flashcards'; // <-- Новый импорт
 
 const topics = [
   { id: 'polyhedra', title: 'Многогранники', desc: 'Куб, призма, пирамида', icon: '📦' },
@@ -70,12 +71,18 @@ function MainMenu() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-12 text-center flex flex-col md:flex-row justify-center gap-4">
           <button 
             onClick={() => navigate('/exam')}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white text-xl font-bold py-5 px-12 rounded-2xl shadow-lg transition-all duration-300 transform hover:scale-105 active:scale-95"
+            className="bg-indigo-600 hover:bg-indigo-700 text-white text-xl font-bold py-5 px-8 rounded-2xl shadow-lg transition-all duration-300 transform hover:scale-105 active:scale-95"
           >
             🎓 Пройти режим Экзамена (10 задач)
+          </button>
+          <button 
+            onClick={() => navigate('/flashcards')}
+            className="bg-teal-600 hover:bg-teal-700 text-white text-xl font-bold py-5 px-8 rounded-2xl shadow-lg transition-all duration-300 transform hover:scale-105 active:scale-95"
+          >
+            🃏 Флешкарты (формулы)
           </button>
         </div>
       </div>
@@ -108,7 +115,6 @@ function Trainer() {
 }
 
 export default function App() {
-  // Определяем платформу для правильного роутинга
   const isVercel = window.location.hostname.includes('vercel.app');
   const baseName = isVercel ? '/' : '/stereometry-app/';
 
@@ -118,6 +124,7 @@ export default function App() {
         <Route path="/" element={<MainMenu />} />
         <Route path="/trainer/:topicId" element={<Trainer />} />
         <Route path="/exam" element={<ExamMode />} />
+        <Route path="/flashcards" element={<Flashcards />} /> {/* <-- Новый маршрут */}
       </Routes>
     </BrowserRouter>
   );
