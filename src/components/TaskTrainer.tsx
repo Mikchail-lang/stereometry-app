@@ -126,17 +126,17 @@ export default function TaskTrainer({ topicId }: { topicId?: string }) {
           </div>
         )}
 
-        <div className="flex items-center gap-4">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
           <input
             type="text"
             value={input}
             onChange={(e) => { setInput(e.target.value); setStatus('idle'); }}
             placeholder="Ваш ответ..."
-            className="border-2 border-gray-200 rounded-lg px-4 py-3 text-lg w-40 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all"
+            className="border-2 border-gray-200 rounded-lg px-4 py-3 text-lg w-full sm:w-40 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all"
           />
           <button 
             onClick={handleCheck} 
-            className="bg-blue-600 hover:bg-blue-700 text-white text-lg font-medium py-3 px-8 rounded-xl transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-md"
+            className="bg-blue-600 hover:bg-blue-700 text-white text-lg font-medium py-3 px-8 rounded-xl transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-md w-full sm:w-auto"
           >
             Проверить
           </button>

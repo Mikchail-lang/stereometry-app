@@ -59,12 +59,12 @@ function MainMenu() {
             <div 
               key={topic.id}
               onClick={() => navigate(`/trainer/${topic.id}`)}
-              className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 cursor-pointer border border-gray-100 flex items-center gap-6 group"
+              className="bg-white p-5 md:p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 cursor-pointer border border-gray-100 flex items-center gap-4 md:gap-6 group"
             >
-              <div className="text-5xl bg-gray-50 p-4 rounded-xl group-hover:scale-110 transition-transform duration-300">{topic.icon}</div>
-              <div>
-                <h2 className="text-2xl font-semibold text-gray-800">{topic.title}</h2>
-                <p className="text-md text-gray-500">{topic.desc}</p>
+              <div className="text-4xl md:text-5xl bg-gray-50 p-3 md:p-4 rounded-xl group-hover:scale-110 transition-transform duration-300 shrink-0">{topic.icon}</div>
+              <div className="min-w-0">
+                <h2 className="text-xl md:text-2xl font-semibold text-gray-800 break-words">{topic.title}</h2>
+                <p className="text-sm md:text-md text-gray-500 break-words">{topic.desc}</p>
               </div>
             </div>
           ))}
